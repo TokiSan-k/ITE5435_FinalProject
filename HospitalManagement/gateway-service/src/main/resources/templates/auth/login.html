@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+<h2>Hospital Management - Login</h2>
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+<form th:action="@{/login}" th:object="${loginRequest}" method="post">
+    <label>Username: <input type="text" th:field="*{username}" /></label><br/>
+    <label>Password: <input type="password" th:field="*{password}" /></label><br/>
+    <button type="submit">Login</button>
+</form>
+<p><a th:href="@{/register}">Register as Patient</a></p>
+</body>
+</html>

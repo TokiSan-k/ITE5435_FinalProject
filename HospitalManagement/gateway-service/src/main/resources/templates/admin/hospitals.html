@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Hospitals</title></head>
+<body>
+<h2>Hospitals</h2>
+<form th:action="@{/admin/hospitals/add}" method="post">
+    <input type="text" name="hospitalName" placeholder="Hospital Name" required />
+    <input type="text" name="hospitalType" placeholder="Type" />
+    <input type="text" name="hospitalAddress" placeholder="Address" />
+    <input type="text" name="hospitalPlace" placeholder="Place" />
+    <input type="text" name="hospitalDescription" placeholder="Description" />
+    <button type="submit">Add Hospital</button>
+</form>
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Type</th><th>Place</th></tr>
+    <tr th:each="h : ${hospitals}">
+        <td th:text="${h.hospitalId}"></td>
+        <td th:text="${h.hospitalName}"></td>
+        <td th:text="${h.hospitalType}"></td>
+        <td th:text="${h.hospitalPlace}"></td>
+    </tr>
+</table>
+<a th:href="@{/admin/dashboard}">Back</a>
+</body>
+</html>

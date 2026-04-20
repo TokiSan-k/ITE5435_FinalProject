@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Doctor Dashboard</title></head>
+<body>
+<h2>Doctor Dashboard</h2>
+<p>Welcome, <span th:text="${username}"></span></p>
+<a th:href="@{/doctor/appointments}">View Appointments</a> |
+<a th:href="@{/logout}">Logout</a>
+</body>
+</html>

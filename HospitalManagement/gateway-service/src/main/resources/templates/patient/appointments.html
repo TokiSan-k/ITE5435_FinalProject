@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Patient Appointments</title></head>
+<body>
+<h2>My Appointments</h2>
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+<p th:if="${profileMissing}" style="color:#666;">No patient profile is linked to your account. If you registered before this feature existed, contact an administrator.</p>
+<table border="1">
+    <tr><th>ID</th><th>Doctor ID</th><th>Date</th><th>Status</th><th>Details</th></tr>
+    <tr th:each="a : ${appointments}">
+        <td th:text="${a.appointmentId}"></td>
+        <td th:text="${a.doctorId}"></td>
+        <td th:text="${a.appointmentDate}"></td>
+        <td th:text="${a.status}"></td>
+        <td><a th:href="@{'/patient/appointments/' + ${a.appointmentId}}">View Medicines</a></td>
+    </tr>
+</table>
+<a th:href="@{/patient/dashboard}">Back</a>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Appointment</title></head>
+<body>
+<h2 th:if="${appointment != null}" th:text="'Appointment #' + ${appointment.appointmentId}"></h2>
+<div th:if="${appointment != null}">
+    <p><strong>Patient ID:</strong> <span th:text="${appointment.patientId}"></span></p>
+    <p><strong>Date:</strong> <span th:text="${appointment.appointmentDate}"></span></p>
+    <p><strong>Status:</strong> <span th:text="${appointment.status}"></span></p>
+</div>
+
+<h3>Current prescriptions</h3>
+<ul>
+    <li th:each="m : ${medicines}">
+        Medicine ID <span th:text="${m.medicineId}"></span>
+        — <span th:text="${m.dosage}"></span>
+        <span th:if="${m.duration != null}" th:text="' for ' + ${m.duration}"></span>
+    </li>
+</ul>
+<p th:if="${#lists.isEmpty(medicines)}">No medicines yet.</p>
+
+<h3>Add from catalogue</h3>
+<form th:if="${appointment != null}" th:action="@{'/doctor/appointments/' + ${appointment.appointmentId} + '/prescribe'}" method="post">
+    <label>Medicine
+        <select name="medicineId" required>
+            <option value="">Select…</option>
+            <option th:each="med : ${medicineCatalogue}" th:value="${med.medicineId}" th:text="${med.medicineName}"></option>
+        </select>
+    </label><br/>
+    <label>Dosage <input type="text" name="dosage" placeholder="e.g. 1 tablet twice daily"/></label><br/>
+    <label>Duration <input type="text" name="duration" placeholder="e.g. 5 days"/></label><br/>
+    <label>Notes <input type="text" name="notes"/></label><br/>
+    <button type="submit">Add to appointment</button>
+</form>
+
+<a th:href="@{/doctor/appointments}">Back to list</a>
+</body>
+</html>

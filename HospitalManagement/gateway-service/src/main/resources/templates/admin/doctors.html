@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Doctors</title></head>
+<body>
+<h2>Doctors</h2>
+<form th:action="@{/admin/doctors/add}" method="post">
+    <input type="text" name="username" placeholder="Login Username" required />
+    <input type="password" name="password" placeholder="Password" required />
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="text" name="fullName" placeholder="Full Name" required />
+    <select name="hospitalId" required>
+        <option value="">Select Hospital</option>
+        <option th:each="h : ${hospitals}" th:value="${h.hospitalId}" th:text="${h.hospitalName}"></option>
+    </select>
+    <input type="text" name="specialization" placeholder="Specialization" />
+    <input type="text" name="mobile" placeholder="Mobile" />
+    <button type="submit">Add Doctor</button>
+</form>
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Hospital</th><th>Specialization</th></tr>
+    <tr th:each="d : ${doctors}">
+        <td th:text="${d.doctorId}"></td>
+        <td th:text="${d.fullName}"></td>
+        <td th:text="${d.hospitalId}"></td>
+        <td th:text="${d.specialization}"></td>
+    </tr>
+</table>
+<a th:href="@{/admin/dashboard}">Back</a>
+</body>
+</html>

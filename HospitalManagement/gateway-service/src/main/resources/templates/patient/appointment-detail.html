@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Appointment Detail</title></head>
+<body>
+<h2 th:text="'Appointment #' + ${appointmentId}"></h2>
+<div th:if="${appointment != null}">
+    <p><strong>Date:</strong> <span th:text="${appointment.appointmentDate}"></span></p>
+    <p><strong>Type:</strong> <span th:text="${appointment.appointmentType}"></span></p>
+    <p><strong>Status:</strong> <span th:text="${appointment.status}"></span></p>
+    <p><strong>Reference:</strong> <span th:text="${appointment.appointmentNumber}"></span></p>
+</div>
+<h3>Prescribed medicines</h3>
+<ul>
+    <li th:each="m : ${medicines}">
+        Medicine ID <span th:text="${m.medicineId}"></span>
+        — <span th:text="${m.dosage}"></span>
+        <span th:if="${m.duration != null}" th:text="' for ' + ${m.duration}"></span>
+        <span th:if="${m.notes != null and !m.notes.isEmpty()}" th:text="' (' + ${m.notes} + ')'"></span>
+    </li>
+</ul>
+<p th:if="${#lists.isEmpty(medicines)}">No medicines recorded for this appointment.</p>
+<a th:href="@{/patient/appointments}">Back</a>
+</body>
+</html>

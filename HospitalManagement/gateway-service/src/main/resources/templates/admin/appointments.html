@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Appointments</title></head>
+<body>
+<h2>Appointments</h2>
+<p th:if="${error}" th:text="${error}" style="color:red;"></p>
+
+<h3>Book new appointment</h3>
+<form th:action="@{/admin/appointments/add}" method="post">
+    <label>Patient
+        <select name="patientId" required>
+            <option value="">Select patient…</option>
+            <option th:each="p : ${patients}" th:value="${p.patientId}"
+                    th:text="|${p.patientId} — ${p.fullName}|"></option>
+        </select>
+    </label><br/>
+    <label>Doctor
+        <select name="doctorId" required>
+            <option value="">Select doctor…</option>
+            <option th:each="d : ${doctors}" th:value="${d.doctorId}"
+                    th:text="|${d.doctorId} — ${d.fullName} (hospital ${d.hospitalId})|"></option>
+        </select>
+    </label><br/>
+    <label>Date &amp; time
+        <input type="datetime-local" name="appointmentDateTime" required/>
+    </label><br/>
+    <label>Type
+        <input type="text" name="appointmentType" placeholder="e.g. Consultation"/>
+    </label><br/>
+    <label>Description
+        <input type="text" name="description" placeholder="Optional notes"/>
+    </label><br/>
+    <label>Status
+        <select name="status">
+            <option value="SCHEDULED">SCHEDULED</option>
+            <option value="COMPLETED">COMPLETED</option>
+            <option value="CANCELLED">CANCELLED</option>
+        </select>
+    </label><br/>
+    <button type="submit">Create appointment</button>
+</form>
+
+<h3>All appointments</h3>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Patient</th><th>Doctor</th><th>When</th><th>Type</th><th>Ref</th><th>Status</th>
+    </tr>
+    <tr th:each="a : ${appointments}">
+        <td th:text="${a.appointmentId}"></td>
+        <td th:text="${a.patientId}"></td>
+        <td th:text="${a.doctorId}"></td>
+        <td th:text="${a.appointmentDate}"></td>
+        <td th:text="${a.appointmentType}"></td>
+        <td th:text="${a.appointmentNumber}"></td>
+        <td th:text="${a.status}"></td>
+    </tr>
+</table>
+
+<a th:href="@{/admin/dashboard}">Back to dashboard</a>
+</body>
+</html>

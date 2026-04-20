@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Medicines</title></head>
+<body>
+<h2>Medicine Catalogue</h2>
+<form th:action="@{/admin/medicines/add}" method="post">
+    <input type="text" name="medicineName" placeholder="Medicine Name" required />
+    <input type="text" name="medicineCompany" placeholder="Company" />
+    <input type="text" name="medicineType" placeholder="Type" />
+    <input type="number" step="0.01" name="medicineCost" placeholder="Cost" />
+    <input type="text" name="medicineDescription" placeholder="Description" />
+    <button type="submit">Add Medicine</button>
+</form>
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Company</th><th>Type</th></tr>
+    <tr th:each="m : ${medicines}">
+        <td th:text="${m.medicineId}"></td>
+        <td th:text="${m.medicineName}"></td>
+        <td th:text="${m.medicineCompany}"></td>
+        <td th:text="${m.medicineType}"></td>
+    </tr>
+</table>
+<a th:href="@{/admin/dashboard}">Back</a>
+</body>
+</html>
